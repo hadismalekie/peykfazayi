@@ -477,16 +477,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <a class="back-link" href="index.html">← بازگشت به پیک فضایی</a>
   <section class="search-hero">
     <h1>جستجوی محصول</h1>
-    <p class="tagline">اسم محصول را بنویس یا از دسته‌بندی‌ها انتخاب کن.</p>
+    <p class="tagline">اسم یا کد محصول را بنویس یا از دسته‌بندی‌ها انتخاب کن.</p>
   </section>
   <section>
     <div class="search-card">
       
       <!-- METHOD 1: Search Box with Button + Result Dropdown -->
       <div class="form-group">
-        <label for="searchInput">جستجو با کلمه کلیدی:</label>
+        <label for="searchInput">جستجو با نام محصول یا کد محصول:</label>
         <div class="search-row">
-          <input type="text" id="searchInput" placeholder="نام محصول را بنویسید...">
+          <input type="text" id="searchInput" placeholder="نام محصول یا کد محصول (مثلاً P011804)...">
           <button class="search-btn" onclick="executeSearch()">جستجو</button>
         </div>
       </div>
@@ -500,7 +500,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <!-- No Result Message -->
-      <div id="noResultMsg" class="no-result">محصولی با این اسم پیدا نشد. اسم دیگری را امتحان کن یا از دسته‌بندی‌ها انتخاب کن.</div>
+      <div id="noResultMsg" class="no-result">محصولی با این اسم یا کد پیدا نشد. مورد دیگری را امتحان کن یا از دسته‌بندی‌ها انتخاب کن.</div>
 
       <div class="or-divider">یا انتخاب بر اساس دسته‌بندی</div>
 
@@ -544,6 +544,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script>
   let allProducts = [];
   // یکسان‌سازی ی/ک عربی و فارسی و حذف فاصله اضافه
+  function normSku(s){ return (s||'').replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[\s\-_.]/g,'').toUpperCase(); }
   function norm(s){ return (s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').replace(/\s+/g,' ').trim().toLowerCase(); }
   document.addEventListener('DOMContentLoaded',()=>{ const i=document.getElementById('searchInput'); if(i) i.addEventListener('keydown',e=>{ if(e.key==='Enter') executeSearch(); }); });
   var UTM = { utm_source: 'peykfazayi', utm_medium: 'search' };
@@ -628,7 +629,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       return;
     }
 
-    const matches = allProducts.filter(p => p.ProductName && norm(p.ProductName).includes(query));
+    const skuQuery = normSku(document.getElementById('searchInput').value);
+    const matches = allProducts.filter(p =>
+      (p.ProductName && norm(p.ProductName).includes(query)) ||
+      (p.SKU && skuQuery.length >= 2 && normSku(p.SKU).includes(skuQuery))
+    );
+    // اگر کد دقیقاً با یک محصول برابر بود، مستقیم نمایش بده
+    const exact = allProducts.filter(p => p.SKU && normSku(p.SKU) === skuQuery);
+    if (exact.length === 1) {
+      noResultMsg.style.display = 'none';
+      searchResultGroup.style.display = 'none';
+      renderDetails(allProducts.indexOf(exact[0]));
+      return;
+    }
 
     if (matches.length === 0) {
       searchResultGroup.style.display = 'none';
@@ -643,7 +656,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       const idx = allProducts.indexOf(p);
       const opt = document.createElement('option');
       opt.value = idx;
-      opt.textContent = `${p.ProductName} (${p.ShopName || 'فروشگاه'})`;
+      opt.textContent = `${p.ProductName} (${p.ShopName || 'فروشگاه'})${p.SKU ? ' - ' + p.SKU : ''}`;
       searchResultSelect.appendChild(opt);
     });
 
@@ -709,7 +722,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     if(!item || !resultCard) return;
 
     let html = `
-      <span class="result-shop">فروشگاه: ${item.ShopName || 'نامشخص'}</span>
+      <span class="result-shop">فروشگاه: ${item.ShopName || 'نامشخص'}</span>${item.SKU ? ` <span class="result-shop" style="direction:ltr">${item.SKU}</span>` : ''}
       <div class="result-title">${item.ProductName}</div>
       <div class="btn-group">
     `;

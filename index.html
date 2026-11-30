@@ -503,6 +503,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     transition:transform .2s ease,background .25s ease;}
   .card-dl:hover,.card-dl:focus-visible{transform:translateY(-2px);background:rgba(183,101,178,0.3);}
   .card-dl svg{width:20px;height:20px;}
+
+  /* باکس کد محصول (SKU) */
+  .sku-box{background:rgba(255,255,255,0.035);border:1px solid rgba(30,166,137,0.45);border-radius:20px;padding:18px;margin-bottom:34px;backdrop-filter:blur(10px);box-shadow:0 0 22px rgba(30,166,137,0.12);}
+  .sku-title{font-size:0.98rem;font-weight:700;color:var(--star);text-align:center;margin:0 0 4px;}
+  .sku-hint{font-size:0.78rem;color:var(--text-dim);text-align:center;margin:0 0 12px;line-height:1.7;}
+  .sku-row{display:flex;gap:8px;}
+  .sku-row input{flex:1;min-width:0;padding:12px 14px;background:rgba(10,8,23,0.7);border:1px solid var(--ring);border-radius:12px;color:var(--text-soft);font-family:'Vazirmatn',sans-serif;font-size:1rem;letter-spacing:1px;outline:none;direction:ltr;text-align:center;text-transform:uppercase;}
+  .sku-row input:focus{border-color:var(--accent-teal);}
+  .sku-row button{background:var(--accent-teal);color:#08241e;border:none;border-radius:12px;padding:0 18px;font-family:'Vazirmatn',sans-serif;font-weight:700;cursor:pointer;}
+  .sku-result{display:none;margin-top:12px;padding:14px;border-radius:14px;background:rgba(30,166,137,0.08);border:1px solid rgba(30,166,137,0.4);}
+  .sku-result.err{background:rgba(226,109,156,0.08);border:1px dashed rgba(226,109,156,0.4);color:var(--accent-pink);font-size:0.85rem;line-height:1.8;text-align:center;}
+  .sku-name{font-size:0.88rem;font-weight:600;color:var(--star);margin-bottom:10px;}
+  .sku-buy{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:10px;font-size:0.92rem;font-weight:700;text-decoration:none;background:var(--accent-teal);color:#08241e;}
+  .sku-sms{margin-top:10px;padding:10px;border:1px dashed var(--ring);border-radius:10px;background:rgba(10,8,23,0.5);font-size:0.82rem;line-height:1.9;color:var(--text-soft);}
+  .sku-sms code{direction:ltr;display:inline-block;background:rgba(255,255,255,0.08);padding:1px 8px;border-radius:6px;color:var(--star);}
+
+  /* چیتا چالاک - نسخه کوچک */
+  .assistant-card.compact{padding:12px 14px;border-radius:18px 18px 18px 5px;display:flex;align-items:center;gap:12px;}
+  .assistant-card.compact .assistant-body{flex:1;min-width:0;}
+  .assistant-card.compact .assistant-title{font-size:0.92rem;margin:0 0 3px;}
+  .assistant-card.compact .assistant-desc{font-size:0.76rem;line-height:1.7;margin:0;}
+  .assistant-card.compact .assistant-cta{font-size:0.8rem;padding:6px 12px;white-space:nowrap;flex:0 0 auto;}
 </style>
 </head>
 <body>
@@ -517,20 +539,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main>
   <section class="hero">
     <div class="astronaut-wrap">
-      <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="60" cy="46" rx="30" ry="30" stroke="url(#g1)" stroke-width="2.5"/>
-        <ellipse cx="60" cy="46" rx="21" ry="21" fill="rgba(183,101,178,0.12)" stroke="url(#g1)" stroke-width="1.5"/>
-        <path d="M60 76 C40 78, 34 92, 36 112 C37 122, 83 122, 84 112 C86 92, 80 78, 60 76 Z" stroke="url(#g1)" stroke-width="2"/>
-        <path d="M36 90 C22 92, 18 104, 24 112" stroke="var(--accent-teal)" stroke-width="2" stroke-linecap="round"/>
-        <path d="M84 90 C98 92, 100 100, 96 108" stroke="var(--accent-teal)" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="52" cy="45" r="2.4" fill="var(--star)"/>
-        <circle cx="68" cy="48" r="1.6" fill="var(--star)" opacity="0.7"/>
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="سیاره">
         <defs>
-          <linearGradient id="g1" x1="30" y1="20" x2="90" y2="120" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#1ea689"/>
-            <stop offset="1" stop-color="#b765b2"/>
-          </linearGradient>
+          <radialGradient id="planetG" cx="38%" cy="32%" r="75%">
+            <stop offset="0" stop-color="#f6d9c4"/>
+            <stop offset="0.55" stop-color="#d89a86"/>
+            <stop offset="1" stop-color="#6b3a6e"/>
+          </radialGradient>
+          <clipPath id="planetClip"><circle cx="60" cy="60" r="38"/></clipPath>
         </defs>
+        <circle cx="60" cy="60" r="38" fill="url(#planetG)"/>
+        <g clip-path="url(#planetClip)">
+          <path d="M18 44 Q60 36 102 46 L102 52 Q60 44 18 52 Z" fill="#b765b2" opacity="0.35"/>
+          <path d="M18 60 Q60 52 102 62 L102 70 Q60 62 18 71 Z" fill="#8a4a6a" opacity="0.4"/>
+          <path d="M18 78 Q60 70 102 80 L102 84 Q60 77 18 85 Z" fill="#1ea689" opacity="0.25"/>
+          <ellipse cx="74" cy="66" rx="9" ry="5" fill="#e26d9c" opacity="0.55"/>
+          <circle cx="60" cy="60" r="38" fill="url(#shade)" />
+        </g>
+        <radialGradient id="shade" cx="30%" cy="28%" r="85%">
+          <stop offset="0.55" stop-color="#0a0817" stop-opacity="0"/>
+          <stop offset="1" stop-color="#0a0817" stop-opacity="0.55"/>
+        </radialGradient>
+        <circle cx="60" cy="60" r="38" stroke="rgba(244,241,255,0.25)" stroke-width="1"/>
       </svg>
     </div>
     <h1>پیک فضایی</h1>
@@ -541,6 +571,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
       <span id="musicLabel">موسیقی پیک فضایی</span>
     </button>
+  </section>
+
+
+  <section class="sku-box" id="skuBox">
+    <h2 class="sku-title">کد محصول داری؟ 🚀</h2>
+    <p class="sku-hint">کد محصول (مثلاً P011804) را وارد کن تا لینک خرید و کد پیامک را بگیری.</p>
+    <div class="sku-row">
+      <input type="text" id="skuInput" placeholder="P011804" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-label="کد محصول">
+      <button type="button" id="skuBtn">نمایش</button>
+    </div>
+    <div class="sku-result" id="skuResult" aria-live="polite"></div>
   </section>
 
 <p class="section-label">
@@ -554,7 +595,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="shop-text">
         <span class="shop-name">بیپ بیپ خودرو</span>
         <span class="shop-url">BipBeep.ir</span>
-        <span class="shop-desc">(گجت کاربردی خونه و اتومبیل)</span>
+        <span class="shop-desc">گجت کاربردی خونه و اتومبیل</span>
+		<span class="shop-desc">%10 تخفیف سبدخرید با پرداخت آنلاین</span>
       </span>
     </a>
 
@@ -565,7 +607,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="shop-text">
         <span class="shop-name">میومیو ورزش</span>
         <span class="shop-url">meu-meu.ir</span>
-        <span class="shop-desc">(لباس و کفش و ابزار سفر دوستان)</span>
+        <span class="shop-desc">لباس و کفش و ابزار سفر دوستان</span>
+		<span class="shop-desc">ارسال رایگان با پرداخت آنلاین</span>
       </span>
     </a>
 
@@ -576,7 +619,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="shop-text">
         <span class="shop-name">میومیو گالری</span>
         <span class="shop-url">miu-miu.ir</span>
-        <span class="shop-desc">(استایل های ست زیبا)</span>
+        <span class="shop-desc">استایل های ست زیبا</span>
+		 <span class="shop-desc">قیمت های مناسب</span>
       </span>
     </a>
 
@@ -587,7 +631,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="shop-text">
         <span class="shop-name">نیوتن سیب</span>
         <span class="shop-url">NewtonSib.ir</span>
-        <span class="shop-desc">(ابزارهای کاربردی برای زندگی راحت تر)</span>
+        <span class="shop-desc">ابزارهای کاربردی برای زندگی راحت تر</span>
+		 <span class="shop-desc">ارسال رایگان سبد بالای 5 میلیون تومان</span>
       </span>
     </a>
 
@@ -598,7 +643,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="shop-text">
         <span class="shop-name">ماکادمیانو</span>
         <span class="shop-url">Macademiano.ir</span>
-        <span class="shop-desc">(لباس و کفش مردانه و پسرانه و کفش اسپرت زنانه)</span>
+        <span class="shop-desc">لباس و کفش مردانه و پسرانه و کفش اسپرت زنانه</span>
+		 <span class="shop-desc">ارسال رایگان با پرداخت انلاین</span>
       </span>
     </a>
 
@@ -609,26 +655,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="shop-text">
         <span class="shop-name">یویو چمدون</span>
         <span class="shop-url">YoYoChamedoon.ir</span>
-        <span class="shop-desc">(یه چمدون کامل از لباس و ابزار کاربردی)</span>
+        <span class="shop-desc">یه چمدون کامل از لباس و ابزار کاربردی</span>
+		 <span class="shop-desc"> ارسال رایگان در پرداخت آنلاین</span>
       </span>
     </a>
 	
 	  
   </section>
 
-  <section>
-    <p class="section-label">قبل از خرید، کمک می‌خوای؟</p>
-    <a class="assistant-card" href="https://chitachalak.ir" target="_blank" rel="noopener" data-utm>
-      <span class="assistant-tag">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></svg>
-        دستیار هوشمند
+<section>
+    <a class="assistant-card compact" href="https://chitachalak.ir" target="_blank" rel="noopener" data-utm>
+      <span class="assistant-body">
+        <h2 class="assistant-title">استایلیست هوشمند تو : چیتا چالاک</h2>
+        <p class="assistant-desc">با دستیار هوشمند پیک فضایی: راحتی خرید لباس و کفش و انتخاب سایز و رنگ</p>
       </span>
-      <h2 class="assistant-title">دستیار انتخاب خرید چیتاچالاک</h2>
-      <p class="assistant-desc">بین چند گزینه گیر کرده‌ای؟ بگو دنبال چی هستی تا کمکت کنیم راحت‌تر و مطمئن‌تر انتخاب کنی.</p>
-      <span class="assistant-cta">
-        شروع کن
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-      </span>
+      <span class="assistant-cta">چیتا چالاک</span>
     </a>
   </section>
 
@@ -743,6 +784,62 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
     a.addEventListener('play',function(){ b.classList.add('playing'); l.textContent='توقف موسیقی'; });
     a.addEventListener('pause',function(){ b.classList.remove('playing'); l.textContent='موسیقی پیک فضایی'; });
+  })();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script>
+  // جستجوی سریع با کد محصول (SKU)
+  (function(){
+    var CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQghEBhJPSo7HHEi1-APlxDJ6lA8pTX_x62J55ZFIsEZa-ijru_YTh61_xA5HYSo6U9WoSDA6Koaqsp/pub?gid=0&single=true&output=csv';
+    var products=null, loading=false, pending=false;
+    var inp=document.getElementById('skuInput'), btn=document.getElementById('skuBtn'), out=document.getElementById('skuResult');
+    function normSku(s){
+      return (s||'').replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);})
+                    .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+                    .replace(/[\s\-_.]/g,'').toUpperCase();
+    }
+    function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    function utm(u){try{var x=new URL(u);x.searchParams.set('utm_source','peykfazayi');x.searchParams.set('utm_medium','sku');return x.toString();}catch(e){return u;}}
+    function load(cb){
+      if(products){cb();return;}
+      if(loading){return;}
+      loading=true;
+      Papa.parse(CSV,{download:true,header:true,skipEmptyLines:true,complete:function(r){
+        var rows=(r.data||[]).map(function(row){var c={};for(var k in row){c[k.trim()]=row[k]?String(row[k]).trim():'';}return c;});
+        if(rows.length && ('Active' in rows[0])){
+          var ok=['active','yes','1','true','فعال','بله'];
+          rows=rows.filter(function(p){return ok.indexOf((p.Active||'').toLowerCase())>-1;});
+        }
+        products=rows;loading=false;cb();
+      },error:function(){loading=false;show('error','مشکل در دریافت اطلاعات. چند لحظه بعد دوباره امتحان کن.');}});
+    }
+    function show(type,html){
+      out.className='sku-result'+(type==='error'?' err':'');
+      out.innerHTML=html;out.style.display='block';
+    }
+    function lookup(){
+      var code=normSku(inp.value);
+      if(!code){out.style.display='none';return;}
+      show('info','<div class="sku-hint" style="margin:0">در حال جستجو...</div>');
+      load(function(){
+        var p=products.filter(function(x){return normSku(x.SKU)===code;})[0];
+        if(!p){show('error','کدی با این مشخصات پیدا نشد. کد را دوباره بررسی کن (مثلاً P011804).');return;}
+        var h='';
+        if(p.ProductName) h+='<div class="sku-name">'+esc(p.ProductName)+'</div>';
+        if(p.MainUrl) h+='<a class="sku-buy" href="'+esc(utm(p.MainUrl))+'" target="_blank" rel="nofollow noopener">🛒 لینک خرید محصول</a>';
+        if(p.SmsCode && p.SmsNumber) h+='<div class="sku-sms"><strong>✉️ خرید با پیامک:</strong><br>کد <code>'+esc(p.SmsCode)+'</code> را به شماره <code>'+esc(p.SmsNumber)+'</code> پیامک کنید.</div>';
+        if(!p.MainUrl && !(p.SmsCode && p.SmsNumber)){show('error','برای این کد هنوز اطلاعات خریدی ثبت نشده است.');return;}
+        show('info',h);
+      });
+    }
+    btn.addEventListener('click',lookup);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();lookup();}});
+    // شروع بارگذاری شیت با اولین تعامل
+    inp.addEventListener('focus',function(){load(function(){});},{once:true});
+    // پشتیبانی از لینک با کد: peykfazayi.ir/?sku=P011804
+    var q=new URLSearchParams(location.search).get('sku');
+    if(q){inp.value=q;lookup();}
   })();
 </script>
 
