@@ -525,6 +525,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .assistant-card.compact .assistant-title{font-size:0.92rem;margin:0 0 3px;}
   .assistant-card.compact .assistant-desc{font-size:0.76rem;line-height:1.7;margin:0;}
   .assistant-card.compact .assistant-cta{font-size:0.8rem;padding:6px 12px;white-space:nowrap;flex:0 0 auto;}
+
+  .shops-title{font-size:1.25rem;font-weight:800;color:var(--star);text-align:center;margin:0 0 6px;}
+  .search-cta{background:rgba(30,166,137,0.08) !important;color:var(--star) !important;border:1.5px solid rgba(30,166,137,0.6);box-shadow:none !important;}
+  .search-cta:hover,.search-cta:focus-visible{background:rgba(30,166,137,0.18) !important;}
+  .track-cta{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:0.98rem;color:var(--star);background:rgba(226,109,156,0.08);border:1.5px solid rgba(226,109,156,0.55);border-radius:16px;padding:14px 18px;transition:transform .2s ease,background .25s ease;}
+  .track-cta:hover,.track-cta:focus-visible{transform:translateY(-2px);background:rgba(226,109,156,0.18);}
+  .track-cta svg{width:20px;height:20px;}
+  .shop-name .salon{font-size:0.68rem;font-weight:400;color:var(--text-dim);margin-inline-end:2px;}
+  
+  
+    #pf-enamad-phone{
+    direction:rtl; text-align:center; font-size:0.74rem; line-height:2;
+    color:var(--text-dim); margin-top:18px; padding:0 8px 6px;
+    display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:2px 10px;
+  }
+  #pf-enamad-phone img{height:14px; width:auto; vertical-align:middle; display:inline-block}
+  footer #pf-enamad-phone a{direction:rtl; font-size:inherit; color:var(--accent-teal); text-decoration:none}
+  footer #pf-enamad-phone a:hover{text-decoration:underline}
+  @media(max-width:600px){
+    #pf-enamad-phone .pf-ep-sep{display:none}
+    #pf-enamad-phone span{width:100%}
+  }
 </style>
 </head>
 <body>
@@ -584,16 +606,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sku-result" id="skuResult" aria-live="polite"></div>
   </section>
 
-<p class="section-label">
-مجموعه فروشگاه های مناسب خرید قیمت عمده، ارزان و تخفیف دار (مناسب آنلاین شاپ ها، دانشجویان و افرادی که هوشمندانه خرید میکنند):
-</p>
+<h2 class="shops-title">مجموعه فروشگاهی پیک فضایی</h2>
+  <p class="section-label">لطفاً سالن فروش مد نظر خود را انتخاب کنید:</p>
   <section class="shops">
     <a class="shop-link" href="https://bipbeep.ir" target="_blank" rel="noopener" data-utm>
       <span class="shop-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-3.2c0-.5.2-1 .6-1.3L7 9.3c.4-.4.9-.6 1.4-.6h7.2c.5 0 1 .2 1.4.6l2.4 2.2c.4.3.6.8.6 1.3V16"/><rect x="3" y="16" width="18" height="3.2" rx="1"/><circle cx="7.5" cy="19.4" r="1.4"/><circle cx="16.5" cy="19.4" r="1.4"/></svg>
       </span>
       <span class="shop-text">
-        <span class="shop-name">بیپ بیپ خودرو</span>
+        <span class="shop-name"><small class="salon">سالن</small> بیپ بیپ خودرو</span>
         <span class="shop-url">BipBeep.ir</span>
         <span class="shop-desc">گجت کاربردی خونه و اتومبیل</span>
 		<span class="shop-desc">%10 تخفیف سبدخرید با پرداخت آنلاین</span>
@@ -605,7 +626,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9v6M18 9v6M2 10.5v3M22 10.5v3"/><path d="M6 12h12"/><rect x="4.5" y="9.5" width="3" height="5" rx="1"/><rect x="16.5" y="9.5" width="3" height="5" rx="1"/></svg>
       </span>
       <span class="shop-text">
-        <span class="shop-name">میومیو ورزش</span>
+        <span class="shop-name"><small class="salon">سالن</small> میومیو ورزش</span>
         <span class="shop-url">meu-meu.ir</span>
         <span class="shop-desc">لباس و کفش و ابزار سفر دوستان</span>
 		<span class="shop-desc">ارسال رایگان با پرداخت آنلاین</span>
@@ -617,7 +638,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1.4"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 17l5.5-5.5c.6-.6 1.5-.6 2.1 0L20 19"/></svg>
       </span>
       <span class="shop-text">
-        <span class="shop-name">میومیو گالری</span>
+        <span class="shop-name"><small class="salon">سالن</small> میومیو گالری</span>
         <span class="shop-url">miu-miu.ir</span>
         <span class="shop-desc">استایل های ست زیبا</span>
 		 <span class="shop-desc">قیمت های مناسب</span>
@@ -629,7 +650,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-3.5 0-5.5 2.7-5.5 6.2 0 3.3 2.2 6.3 4.4 6.3.7 0 1.1-.3 1.6-.3.5 0 .9.3 1.6.3 1.6 0 4.4-2.8 4.4-6C18.5 11.2 16.8 8.2 13.7 8.1"/><path d="M12 8c-.2-1.7.7-3 2.2-3.5"/><path d="M12 8c.4-1.1-.1-2.4-1.3-3.3"/></svg>
       </span>
       <span class="shop-text">
-        <span class="shop-name">نیوتن سیب</span>
+        <span class="shop-name"><small class="salon">سالن</small> نیوتن سیب</span>
         <span class="shop-url">NewtonSib.ir</span>
         <span class="shop-desc">ابزارهای کاربردی برای زندگی راحت تر</span>
 		 <span class="shop-desc">ارسال رایگان سبد بالای 5 میلیون تومان</span>
@@ -641,7 +662,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8.5" rx="6.5" ry="3"/><ellipse cx="12" cy="15.5" rx="6.5" ry="3"/><path d="M5.5 8.5v7M18.5 8.5v7"/></svg>
       </span>
       <span class="shop-text">
-        <span class="shop-name">ماکادمیانو</span>
+        <span class="shop-name"><small class="salon">سالن</small> ماکادمیانو</span>
         <span class="shop-url">Macademiano.ir</span>
         <span class="shop-desc">لباس و کفش مردانه و پسرانه و کفش اسپرت زنانه</span>
 		 <span class="shop-desc">ارسال رایگان با پرداخت انلاین</span>
@@ -653,7 +674,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9 12v4M15 12v4"/></svg>
       </span>
       <span class="shop-text">
-        <span class="shop-name">یویو چمدون</span>
+        <span class="shop-name"><small class="salon">سالن</small> یویو چمدون</span>
         <span class="shop-url">YoYoChamedoon.ir</span>
         <span class="shop-desc">یه چمدون کامل از لباس و ابزار کاربردی</span>
 		 <span class="shop-desc"> ارسال رایگان در پرداخت آنلاین</span>
@@ -663,13 +684,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	  
   </section>
 
-<section>
+  <section>
+    <a class="track-cta" href="support.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>
+      پیگیری سفارش‌ها و تماس با ما
+    </a>
+  </section>
+
+  <section>
     <a class="assistant-card compact" href="https://chitachalak.ir" target="_blank" rel="noopener" data-utm>
       <span class="assistant-body">
         <h2 class="assistant-title">استایلیست هوشمند تو : چیتا چالاک</h2>
         <p class="assistant-desc">با دستیار هوشمند پیک فضایی: راحتی خرید لباس و کفش و انتخاب سایز و رنگ</p>
       </span>
       <span class="assistant-cta">چیتا چالاک</span>
+    </a>
+  </section>
+
+  <section>
+    <a class="search-cta" href="search.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      دنبال یک محصول خاص می‌گردی؟ جستجو کن
     </a>
   </section>
 
@@ -716,18 +751,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </a>
   </section>
 
-  <section>
-    <a class="search-cta" href="search.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      دنبال یک محصول خاص می‌گردی؟ جستجو کن
-    </a>
-  </section>
 
   <footer>
     <a href="mailto:peykfazayi.ir@gmail.com">ایمیل </a>
-	<span>
-	<p class="section-label"> هرماه یه پیامک خوشگل برای مشتری هامون میفرستیم اگه هنوز عضو نشدی، مشخصات آخرین خریدت رو برامون بفرست</p>
-	</span>
 	<img
     src="https://bargesheni.ir/wp-content/uploads/2026/09/logo2.jpg"
     alt="لوگوی پیک فضایی"
@@ -738,6 +764,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="section-label">نماد اعتماد الکترونیکی</p>
     <a class="trust-seal" referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8334214&Code=by2bAsfQkMndrR6oDMb0EElSHnefjJOU'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=8334214&Code=by2bAsfQkMndrR6oDMb0EElSHnefjJOU' alt='' style='cursor:pointer' code='by2bAsfQkMndrR6oDMb0EElSHnefjJOU'></a>
   </div>
+  
+    <!-- شماره اینماد -->
+  <div id="pf-enamad-phone">
+    <span class="pf-ep-num">تلفن ثبت‌شده کسب‌وکار در سامانه اینماد:
+      <img src="https://bargesheni.ir/wp-content/uploads/phone-white.png" alt="" height="14" loading="lazy">
+    </span>
+    <span class="pf-ep-sep">|</span>
+    <span class="pf-ep-txt">برای پیگیری سفارش، لطفاً از صفحه
+      <a href="support.html">«پیگیری سفارش و تماس با ما»</a> استفاده کنید 🌿
+    </span>
+  </div>
+
+
   </footer>
 </main>
 
