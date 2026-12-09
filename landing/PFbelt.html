@@ -49,8 +49,8 @@
   .topbar a.more{color:var(--dim); text-decoration:none;}
 
   /* music button */
-  .music-row{display:flex; justify-content:center; margin:-8px 0 22px;}
-  .music-btn{display:inline-flex; align-items:center; gap:8px; padding:8px 18px; background:rgba(78,46,121,.82); border:1.5px solid var(--ring); border-radius:999px; color:var(--soft); font-family:inherit; font-size:.82rem; font-weight:600; cursor:pointer; box-shadow:0 0 16px rgba(183,101,178,.35); transition:transform .2s ease, border-color .25s ease;}
+  .music-row{position:-webkit-sticky; position:sticky; top:calc(10px + env(safe-area-inset-top,0px)); z-index:30; display:flex; justify-content:center; margin:-8px 0 22px; pointer-events:none;}
+  .music-btn{pointer-events:auto; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); display:inline-flex; align-items:center; gap:8px; padding:8px 18px; background:rgba(78,46,121,.82); border:1.5px solid var(--ring); border-radius:999px; color:var(--soft); font-family:inherit; font-size:.82rem; font-weight:600; cursor:pointer; box-shadow:0 0 16px rgba(183,101,178,.35); transition:transform .2s ease, border-color .25s ease;}
   .music-btn:hover{transform:translateY(-2px); border-color:rgba(183,101,178,.6);}
   .music-btn svg{width:16px; height:16px; color:var(--teal);}
   .music-btn .ic-pause{display:none;}
@@ -447,7 +447,7 @@ function render(){
   </div>
 
   <div class="music-row">
-    <audio id="peykMusic" src="https://bargesheni.ir/wp-content/uploads/peykFazayi-.mp3" preload="none" loop></audio>
+    <audio id="peykMusic" src="https://bargesheni.ir/wp-content/uploads/peykFazayi-.mp3" preload="auto" loop playsinline></audio>
     <button type="button" class="music-btn" id="musicBtn" aria-label="پخش موسیقی پیک فضایی">
       <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
       <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
@@ -539,9 +539,18 @@ function render(){
   (function(){
     const a=$('#peykMusic'), b=$('#musicBtn'), l=$('#musicLabel');
     if(!a||!b) return;
-    b.addEventListener('click',()=>{ if(a.paused){ a.play().catch(()=>{}); track('music_play'); } else { a.pause(); } });
+    const idle='موسیقی پیک فضایی';
+    b.addEventListener('click',()=>{
+      if(a.paused){
+        if(a.error){ a.load(); }
+        const p=a.play();
+        if(p && p.catch) p.catch(err=>{ console.error('music:',err); l.textContent='پخش نشد، دوباره بزن'; });
+        track('music_play');
+      } else { a.pause(); }
+    });
     a.addEventListener('play',()=>{ b.classList.add('playing'); l.textContent='توقف موسیقی'; });
-    a.addEventListener('pause',()=>{ b.classList.remove('playing'); l.textContent='موسیقی پیک فضایی'; });
+    a.addEventListener('pause',()=>{ b.classList.remove('playing'); l.textContent=idle; });
+    a.addEventListener('error',()=>{ console.error('music load error', a.error); b.classList.remove('playing'); l.textContent='فایل موسیقی باز نشد'; });
   })();
 
   track('landing_view');
