@@ -240,7 +240,7 @@ const CONFIG = {
   /* ───── ۲. بالای صفحه ───── */
   headline: 'شلوارت فیت میشه اما شکمت اذیت نمیشه',
   lead: ' مینی کمربند،  استفاده راحت تر استایل شیک تر بدن سالم تر',
-  price:398000,
+  price:448000,
   oldPrice:'',                   // خالی = بدون تخفیف
   heroImages: ['https://bargesheni.ir/wp-content/uploads/PF-Belt-Hero.jpg'],                     // عکس‌های مربعی، مثال: ['https://.../1.jpg', 'images/2.jpg']
   rating: { score: '', count: '' },   // فقط اگر واقعی است، مثال: { score: 4.8, count: 320 }
@@ -368,9 +368,9 @@ guarantee: {
   offers: [], 
   
   offers: [
-   { label: 'مدل تمام پارچه', note: 'محکم , شیک ', price: 448000, fastUrl: 'http://www.bipbeep.ir/addcart.php?action=add&id=1940', smsCode: '107326194000', smsNumber: '10000309' },
-   { label: 'مدل با قلاب فلزی', note: 'محکم و تولید داخل', price: 898000, oldPrice: 1098000, fastUrl: 'https://meu-meu.ir/product/brief/63572/141407', smsCode: '668503', smsNumber: '3000741988', tag: 'پرفروش‌ترین' },
-   { label: 'مدل لوکس', note: 'ظاهر چرمی', price: 1089000, oldPrice: 1500000, fastUrl: 'http://miu-miu.ir/lightcart/4015?sid=80207', smsCode: '605095', smsNumber: '10002342' }
+   { label: 'مدل تمام پارچه', note: 'محکم بدون بسط فلزی', price: 448000, fastUrl: 'http://www.bipbeep.ir/addcart.php?action=add&id=1940', shopUrl: 'https://www.bipbeep.ir/product.php?id=1940', smsCode: '107326194000', smsNumber: '10000309' },
+   { label: 'مدل قلاب فلزی', note: 'محکم و تولید داخل', price: 898000, oldPrice: 1098000, fastUrl: 'https://meu-meu.ir/product/brief/63572/141407', shopUrl: 'https://meu-meu.ir/product/63572', smsCode: '668503', smsNumber: '3000741988', tag: 'پرفروش‌ترین' },
+   { label: 'مدل لوکس', note: 'ظاهر چرمی', price: 1089000, oldPrice: 1500000, fastUrl: 'http://miu-miu.ir/lightcart/4015?sid=80207', shopUrl: 'https://miu-miu.ir/product/4015/%DA%A9%D9%85%D8%B1%D8%A8%D9%86%D8%AF-%D8%A8%D8%AF%D9%88%D9%86-%D8%B3%DA%AF%DA%A9-Hook-%D9%85%D8%AF%D9%84-4015?sid=80207', smsCode: '605095', smsNumber: '10002342' }
 ],
 
   // پیشنهادهای چندتایی (اختیاری)
@@ -411,19 +411,21 @@ const basePrice= () => C.price || (offers[0] && offers[0].price) || 0;
 const curPrice = () => cur() ? cur().price : C.price;
 const curOld   = () => cur() ? cur().oldPrice : C.oldPrice;
 const pct = (p,o) => (p && o && o > p) ? Math.round((1 - p / o) * 100) : 0;
+const curShop  = () => (cur() && cur().shopUrl) || '';
 const curNum   = () => (cur() && cur().smsNumber) || C.buy.smsNumber;
 
 function buyActions(){
-  const fast = curFast(), code = curCode(), num = curNum(), hasSms = !!(code && num);
+  const fast = curFast(), shop = curShop(), code = curCode(), num = curNum(), hasSms = !!(code && num);
   let h = '';
   if (fast) h += `<a class="btn" data-buy="fast" href="${utm(fast)}" target="_blank" rel="nofollow noopener">${C.buy.fastLabel}</a>`;
-  if (fast && hasSms) h += `<div class="or">یا با پیامک سفارش بده</div>`;
+  if (shop) h += `<a class="btn ghost" data-buy="shop" href="${utm(shop)}" target="_blank" rel="nofollow noopener" style="margin-top:10px; border:1.5px solid var(--purple);">مشخصات و خرید از صفحهٔ فروشگاه</a>`;
+  if ((fast || shop) && hasSms) h += `<div class="or">یا با پیامک سفارش بده</div>`;
   if (hasSms) h += `<div class="sms">کد <code>${code}</code> را به شماره <code>${num}</code> پیامک کن
       <div class="row">
         <a class="btn sms-btn" data-buy="sms" href="sms:${num}?&body=${encodeURIComponent(code)}">ارسال پیامک</a>
         <button class="btn ghost" type="button" data-copy="${code}">کپی کد</button>
       </div></div>`;
-  if (!fast && !hasSms) h = `<p class="hint">راه خرید هنوز در بخش buy / offers تنظیم نشده است.</p>`;
+  if (!fast && !shop && !hasSms) h = `<p class="hint">راه خرید هنوز در بخش buy / offers تنظیم نشده است.</p>`;
   return h;
 }
 function offersHtml(){
@@ -470,7 +472,7 @@ function render(){
   if (C.painPoints && C.painPoints.length) h += `<section><h2>${C.painTitle || 'این حس رو می‌شناسی؟'}</h2><div class="pains">${C.painPoints.map(p => `<div class="pain"><b>${p.title}</b>${p.text}</div>`).join('')}</div></section>`;
   else if (C.problem) h += `<section class="problem"><p>${C.problem}</p></section>`;
   h += galSec(C.gallery, C.galleryTitle, 'مدل تمام پارچه ای');
-  if (C.benefits.length) h += `<section><h2>چرا این محصول؟</h2><div class="benefits">${C.benefits.map(b =>
+  if (C.benefits.length) h += `<section><h2>چرا مینی کمربند؟</h2><div class="benefits">${C.benefits.map(b =>
       `<div class="benefit"><span class="ic">${b.icon}</span><div><h3>${b.title}</h3><p>${b.text}</p></div></div>`).join('')}</div></section>`;
   if (vids.length) h += `<section><h2>${C.videoTitle}</h2><div class="scroller">${vids.map(v => {
       const [w, hh] = v.ratio.split('/').map(Number), wide = w > hh;
